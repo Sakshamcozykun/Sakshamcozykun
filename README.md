@@ -2,6 +2,13 @@
 
 <img src="assets/hero.svg" width="100%" alt="SAKSHAM.EXE: DESIGN / DEVELOP / EXPLORE / REPEAT. A small pixel scene of a developer at a CRT workstation while a forest slowly takes over.">
 
+<a href="https://github.com/Sakshamcozykun?tab=repositories" align="center">
+  <img src="assets/gif/framed.svg" width="48%" alt="Pixel monitor: loops a night forest drive. Click to explore repos" style="cursor:pointer; user-select:none"/>
+</a>
+
+<p align="center"><sub>👆 Click the animated monitor to browse all repositories</sub></p>
+
+<br>
 <br><br>
 
 <img src="assets/gif/framed.svg" width="60%" alt="Now playing: an animated GIF on a tiny pixel handheld screen, with vines creeping over the frame.">
@@ -23,6 +30,13 @@
 ```
 
 <sub>Into: UI/UX · frontend · full-stack · open source · pixel art · experimental software</sub>
+
+<div align="center">
+  <a href="https://github.com/Sakshamcozykun?tab=repositories" style="color:var(--text-primary); text-decoration:none;">
+    <img src="assets/gif/framed.svg" width="40%" alt="All repos - click for grid" style="cursor:pointer; filter:brightness(1.1)"/>
+  </a>
+</div>
+
 
 <div align="center">
 

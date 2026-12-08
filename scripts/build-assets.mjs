@@ -6,6 +6,134 @@ import { P, Grid, vine, rng, bay, svgDoc, blink } from './lib.mjs';
 mkdirSync('assets/labels', { recursive: true });
 const out = (n, s) => writeFileSync('assets/' + n, s);
 
+// ============================================================ CRT SCREEN VIDEO
+// A tiny looping "video" that plays inside the monitor: a car driving through a
+// night forest. Each layer scrolls at its own speed for parallax. It is pure SMIL
+// (animateTransform / animate) rather than a GIF, so it autoplays on GitHub, loops
+// forever, stays crisp at any width and adds almost nothing to the file size.
+const SCREEN_W = 41, SCREEN_H = 31;   // inner screen, in hero cells
+
+function fillColumns(cols, yMax, fill) {
+  let d = '';
+  for (let x = 0; x < cols.length; x++) {
+    const y = cols[x];
+    if (y <= yMax) d += `M${x} ${y}h1v${yMax - y + 1}h-1z`;
+  }
+  return `<path fill="${fill}" d="${d}"/>`;
+}
+
+function pixelCircle(cx, cy, r, fill, inner = null, innerR = 0) {
+  let outer = '', core = '';
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+    if (x * x + y * y > r * r) continue;
+    if (inner && x * x + y * y <= innerR * innerR) core += `M${cx + x} ${cy + y}h1v1h-1z`;
+    else outer += `M${cx + x} ${cy + y}h1v1h-1z`;
+  }
+  return `<path fill="${fill}" d="${outer}"/>` + (inner ? `<path fill="${inner}" d="${core}"/>` : '');
+}
+
+function pine(x, base, h, col, tip = P.olive) {
+  let d = '';
+  for (let i = 0; i < h; i++) {
+    const w = Math.min(3, Math.ceil((i + 1) / 2));
+    d += `M${x - w} ${base - i}h${w * 2 + 1}v1h-${w * 2 + 1}z`;
+  }
+  return `<path fill="${col}" d="${d}"/>` + `<rect x="${x}" y="${base + 1}" width="1" height="2" fill="${P.black}"/>` + `<rect x="${x}" y="${base - h + 1}" width="1" height="1" fill="${tip}"/>`;
+}
+
+function crtScreenVideo() {
+  const defs = `<clipPath id="crt-screen-clip"><rect x="212" y="28" width="${SCREEN_W}" height="${SCREEN_H}"/></clipPath>`;
+
+  // ── sky: night gradient with a warm band at the horizon
+  const sky = [
+    [0, 0, SCREEN_W, 8, '#060a12'], [0, 8, SCREEN_W, 5, '#08111f'], [0, 13, SCREEN_W, 4, '#0c1a2d'],
+    [0, 17, SCREEN_W, 3, '#142031'], [0, 20, SCREEN_W, 3, '#1a2c31'], [0, 23, SCREEN_W, 2, '#203a36'],
+  ].map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
+
+  // ── stars: deterministic, a few of them twinkle
+  let rr = 9;
+  const rand = () => ((rr = (rr * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  let stars = '';
+  for (let i = 0; i < 22; i++) {
+    const x = (rand() * SCREEN_W) | 0, y = (rand() * 17) | 0;
+    if (x > 18 && x < 28 && y < 10) continue;             // keep the moon clear
+    const c = rand() > .5 ? '#e9e0c9' : '#a89f85';
+    if (i % 4 === 0) {
+      stars += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"><animate attributeName="opacity" values="1;.15;1" dur="${2 + (i % 3)}s" begin="${(i % 5) * .4}s" repeatCount="indefinite"/></rect>`;
+    } else stars += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}" opacity="${i % 3 === 0 ? .9 : .55}"/>`;
+  }
+
+  // ── moon (pixel circle with two craters)
+  const moon = pixelCircle(23, 5, 3, P.cream, P.beige3, 1)
+    + `<rect x="21" y="5" width="1" height="1" fill="${P.beige3}"/><rect x="25" y="3" width="1" height="1" fill="${P.beige3}"/>`;
+
+  // ── shooting star, once every loop
+  const shooting = `<g opacity="0">
+    <rect x="4" y="3" width="3" height="1" fill="${P.cream}"/><rect x="3" y="4" width="1" height="1" fill="${P.beige}"/>
+    <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.55;.63;.72" dur="9s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;15 7;15 7" keyTimes="0;.55;.7;1" dur="9s" repeatCount="indefinite"/>
+  </g>`;
+
+  // ── far ridge (period 41 so the scroll loops seamlessly)
+  const hillCols = Array.from({ length: SCREEN_W }, (_, x) =>
+    Math.round(14 + 1.7 * Math.sin((x / SCREEN_W) * Math.PI * 4 + .6) + .9 * Math.sin((x / SCREEN_W) * Math.PI * 10 + 2)));
+  const farRidge = fillColumns(hillCols, 25, '#101b16') + `<g transform="translate(${SCREEN_W} 0)">${fillColumns(hillCols, 25, '#101b16')}</g>`;
+
+  // ── pine layer
+  let pines = '';
+  for (const [x, h] of [[4, 6], [12, 8], [21, 5], [29, 7], [37, 6]]) pines += pine(x, 24, h, P.forest, P.olive);
+  const pineTile = pines + `<g transform="translate(${SCREEN_W} 0)">${pines}</g>`;
+
+  // ── ground + road
+  const ground =
+    `<rect x="0" y="24" width="${SCREEN_W}" height="7" fill="#16251e"/>` +
+    `<rect x="0" y="24" width="${SCREEN_W}" height="1" fill="#2d4630"/>` +
+    `<rect x="0" y="25" width="${SCREEN_W}" height="1" fill="#203a36"/>` +
+    `<rect x="0" y="26" width="${SCREEN_W}" height="1" fill="${P.slateD}"/>` +
+    `<rect x="0" y="27" width="${SCREEN_W}" height="4" fill="#080d12"/>` +
+    `<rect x="0" y="27" width="${SCREEN_W}" height="1" fill="#1a1d1b"/>`;
+
+  // ── lane dashes (fastest layer)
+  let dashes = '';
+  for (const x of [2, 14, 26, 38]) dashes += `<rect x="${x}" y="29" width="6" height="1" fill="${P.beige3}"/>`;
+  const dashTile = dashes + `<g transform="translate(${SCREEN_W} 0)">${dashes}</g>`;
+
+  // ── the car (facing right, engine idling)
+  const car = `
+    <rect x="6" y="26" width="11" height="3" fill="${P.orange}"/>
+    <rect x="7" y="28" width="10" height="1" fill="${P.orangeD}"/>
+    <rect x="8" y="23" width="7" height="3" fill="${P.orange}"/>
+    <rect x="9" y="24" width="5" height="2" fill="#08111f"/>
+    <rect x="9" y="24" width="2" height="1" fill="#0c1a2d"/>
+    <rect x="14" y="24" width="1" height="2" fill="${P.orangeD}"/>
+    <rect x="17" y="26" width="1" height="2" fill="${P.cream}"/>
+    <rect x="5" y="26" width="1" height="2" fill="#d8422e"/>
+    <rect x="7" y="29" width="2" height="2" fill="${P.black}"/><rect x="7" y="29" width="1" height="1" fill="${P.beige3}"/>
+    <rect x="13" y="29" width="2" height="2" fill="${P.black}"/><rect x="13" y="29" width="1" height="1" fill="${P.beige3}"/>
+    <rect x="10" y="27" width="3" height="1" fill="${P.olive2}"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -.4;0 0" dur=".7s" repeatCount="indefinite"/>
+  `;
+  const beam = `<path d="M18 25 L${SCREEN_W} 21 L${SCREEN_W} 30 L18 27 Z" fill="${P.cream}" opacity=".1"><animate attributeName="opacity" values=".07;.16;.07" dur="2.4s" repeatCount="indefinite"/></path>`;
+
+  // ── CRT overlays: scanlines, glass sheen, slight vignette
+  let scan = '';
+  for (let y = 1; y < SCREEN_H; y += 2) scan += `<rect x="0" y="${y}" width="${SCREEN_W}" height="1" fill="#000" opacity=".13"/>`;
+  const glass = `<path d="M0 ${SCREEN_H} L15 0 L23 0 L5 ${SCREEN_H} Z" fill="#fff" opacity=".02"/>`;
+  const vignette = `<rect x="0" y="0" width="${SCREEN_W}" height="2" fill="#000" opacity=".25"/><rect x="0" y="${SCREEN_H - 2}" width="${SCREEN_W}" height="2" fill="#000" opacity=".3"/>`;
+
+  const body = `<g clip-path="url(#crt-screen-clip)"><g transform="translate(212 28)">
+    ${sky}${stars}${moon}${shooting}
+    <g>${farRidge}<animateTransform attributeName="transform" type="translate" values="0 0;-${SCREEN_W} 0" dur="20s" repeatCount="indefinite"/></g>
+    ${ground}
+    <g>${pineTile}<animateTransform attributeName="transform" type="translate" values="0 0;-${SCREEN_W} 0" dur="9s" repeatCount="indefinite"/></g>
+    <g>${dashTile}<animateTransform attributeName="transform" type="translate" values="0 0;-${SCREEN_W} 0" dur="3.4s" repeatCount="indefinite"/></g>
+    ${beam}<g>${car}</g>
+    ${scan}${glass}${vignette}
+  </g></g>`;
+
+  return { defs, body };
+}
+
 // ============================================================ HERO (300x93 cells, 3px each)
 function hero() {
   const W = 300, H = 93, U = 3, R = rng(5), mk = () => new Grid(W, H);
@@ -95,9 +223,12 @@ function hero() {
 
   const extra = `<!-- blinking bits: cursor + power LED -->\n<g id="blinkers"><rect x="222" y="49" width="3" height="5" fill="${P.orange}">${blink(1)}</rect><rect x="247" y="64" width="2" height="2" fill="${P.orange}"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></rect></g>\n`
     + pressStart.render('press-start').replace('<g id="press-start">', '<g id="press-start">' + blink(1.2));
-  const body = [['sky', sky], ['forest-backdrop', trees], ['ground', ground], ['desk', desk], ['crt-monitor', crt], ['keyboard', keys], ['character', chr], ['plants', plants], ['title', title]].map(([n, g]) => g.render(n)).join('')
+  const scene = crtScreenVideo();
+  const body = [['sky', sky], ['forest-backdrop', trees], ['ground', ground], ['desk', desk], ['crt-monitor', crt]].map(([n, g]) => g.render(n)).join('')
+    + scene.body
+    + [['keyboard', keys], ['character', chr], ['plants', plants], ['title', title]].map(([n, g]) => g.render(n)).join('')
     + extra + win.render('window-chrome') + vines.render('vines');
-  return svgDoc(W, H, U, 'SAKSHAM.EXE: a small pixel scene of a CRT workstation being taken over by a forest', body);
+  return svgDoc(W, H, U, 'SAKSHAM.EXE: a small pixel scene of a CRT workstation being taken over by a forest', body, scene.defs);
 }
 
 // ============================================================ SECTION LABELS (300x12 cells)
