@@ -38,7 +38,7 @@
 
 
 **[ShareSplit](https://github.com/Sakshamcozykun/ShareSplit)** · expense sharing · groups · UPI settlements · [VIEW REPOSITORY →](https://github.com/Sakshamcozykun/ShareSplit)<br>
-**[Kamui](https://github.com/Sakshamcozykun/Kamui)** · Go CLI · movies, music, books in terminal · [VIEW REPOSITORY →](https://github.com/Sakshamcozykun/Kamui)<br>
+**[Kamui](https://github.com/Sakshamcozykun/Kamui)** · Go CLI · movies, music, books in terminal · [VIEW REPOSITORY →](https://github.com/Sakshamcozykun/Kamui) · [WEBSITE](https://sakshamcozykun.github.io/Kamui/)<br>
 **[Google Classroom Bulk Downloader](https://github.com/Sakshamcozykun/GoogleClasroom-Bulk-downloader)** · Chrome extension · bulk download attachments · [VIEW REPOSITORY →](https://github.com/Sakshamcozykun/GoogleClasroom-Bulk-downloader)<br>
 **[RootQuest](https://github.com/Sakshamcozykun/rootquest)** · CTF platform · per-user dynamic flags · [VIEW REPOSITORY →](https://github.com/Sakshamcozykun/rootquest)
 
