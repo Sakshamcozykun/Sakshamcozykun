@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - scripts/chakra-map.mjs
+      - scripts/build-desktop.mjs
       - .github/workflows/update-chakra-map.yml
 
 permissions:
@@ -35,11 +36,14 @@ jobs:
           CI: 'true'
         run: node scripts/chakra-map.mjs
 
+      - name: Rebuild the desktop illustration
+        run: node scripts/build-desktop.mjs
+
       - name: Commit if the map changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md docs/chakra.json assets/desktop.svg
           if git diff --cached --quiet; then
             echo "map is current"
             exit 0

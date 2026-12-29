@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="desktopTitle desktopDesc">
+  <title id="desktopTitle">Saksham's Linux desktop</title>
+  <desc id="desktopDesc">A Red Hat 9 and GNOME 2 style desktop with a blue wallpaper, six desktop icons, a grey bottom panel and an open terminal. The terminal greets Saksham Gupta, lists six projects and spins an orange ASCII chakra orb. A tiny orange leaf spiral sits in the corner.</desc>
+  <style>
+    .cursor { animation: cursor-blink 1.05s steps(1, end) infinite; }
+    @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; opacity: 1; } }
+  </style>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155b88"/>
+      <stop offset="0.46" stop-color="#0a3a5e"/>
+      <stop offset="1" stop-color="#03182c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#6ac9ee" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#2478a8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#03182c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribA" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#6fd1f2" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#2b82b8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0b3d63" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="ribB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a2f4f" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#1e77ad" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#78d3f1" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="ribC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb15c" stop-opacity="0.0"/>
+      <stop offset="0.5" stop-color="#ff9d4d" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffb15c" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000811" stop-opacity="0.42"/>
+    </radialGradient>
+    <linearGradient id="titleActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7db8e6"/>
+      <stop offset="0.12" stop-color="#4b92cc"/>
+      <stop offset="0.5" stop-color="#2c6cab"/>
+      <stop offset="0.86" stop-color="#1d4f88"/>
+      <stop offset="1" stop-color="#173f70"/>
+    </linearGradient>
+    <linearGradient id="titleIdle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c3cf"/>
+      <stop offset="0.45" stop-color="#8b97a6"/>
+      <stop offset="1" stop-color="#6d7989"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf9f4"/>
+      <stop offset="0.2" stop-color="#ece8df"/>
+      <stop offset="0.72" stop-color="#d8d3c9"/>
+      <stop offset="1" stop-color="#c4beb3"/>
+    </linearGradient>
+    <linearGradient id="panelButton" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#eeeae2"/>
+      <stop offset="0.52" stop-color="#ded9cf"/>
+      <stop offset="1" stop-color="#cbc5ba"/>
+    </linearGradient>
+    <linearGradient id="taskPressed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aba69c"/>
+      <stop offset="0.2" stop-color="#c3beb4"/>
+      <stop offset="0.6" stop-color="#d5d0c6"/>
+      <stop offset="1" stop-color="#c8c2b8"/>
+    </linearGradient>
+    <linearGradient id="btnGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#dfe6ee"/>
+      <stop offset="1" stop-color="#b2c0ce"/>
+    </linearGradient>
+    <linearGradient id="btnClose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9e3"/>
+      <stop offset="0.5" stop-color="#efb4a6"/>
+      <stop offset="1" stop-color="#c97463"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#57b6e6"/>
+      <stop offset="1" stop-color="#0f3f6a"/>
+    </linearGradient>
+    <linearGradient id="folderFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb4e8"/>
+      <stop offset="0.45" stop-color="#3c84c4"/>
+      <stop offset="1" stop-color="#245f9c"/>
+    </linearGradient>
+    <linearGradient id="folderBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2867a2"/>
+      <stop offset="1" stop-color="#194b7d"/>
+    </linearGradient>
+    <linearGradient id="hatCrown" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f05a45"/>
+      <stop offset="0.5" stop-color="#c92d23"/>
+      <stop offset="1" stop-color="#8e1813"/>
+    </linearGradient>
+    <linearGradient id="hatBrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c83025"/>
+      <stop offset="1" stop-color="#7c120e"/>
+    </linearGradient>
+    <linearGradient id="bin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e3e9ee"/>
+      <stop offset="0.45" stop-color="#b7c2cd"/>
+      <stop offset="1" stop-color="#7f8c99"/>
+    </linearGradient>
+    <filter id="winShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#01101e" flood-opacity="0.48"/>
+    </filter>
+    <filter id="iconShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#00101e" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <g id="wallpaper">
+    <rect width="960" height="600" fill="url(#wall)"/>
+    <rect width="960" height="600" fill="url(#glow)"/>
+    <path d="M-90 470 C 110 300 300 540 540 372 C 720 244 852 258 1050 336 L1050 600 L-90 600 Z" fill="url(#ribA)"/>
+    <path d="M-70 128 C 140 60 270 240 500 142 C 710 52 846 26 1030 96 L1030 -20 L-70 -20 Z" fill="url(#ribB)"/>
+    <path d="M-40 522 C 190 420 360 588 640 432 C 808 340 902 338 1020 378" fill="none" stroke="#86dbf5" stroke-opacity="0.3" stroke-width="1.8"/>
+    <path d="M-40 548 C 200 456 390 612 670 470 C 820 392 910 380 1020 406" fill="none" stroke="#86dbf5" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M-30 226 C 150 148 306 296 520 212 C 700 142 830 112 1020 170" fill="none" stroke="url(#ribC)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M30 92 C 180 40 300 150 470 98 C 640 46 780 34 950 66" fill="none" stroke="#a8e6fb" stroke-opacity="0.16" stroke-width="1.2"/>
+    <ellipse cx="792" cy="176" rx="250" ry="150" fill="#ff9a4d" opacity="0.035" transform="rotate(-14 792 176)"/>
+    <rect width="960" height="600" fill="url(#vignette)"/>
+  </g>
+  
+  <g>
+    
+  <g transform="translate(26 16)" filter="url(#iconShadow)">
+    <rect x="4" y="5" width="40" height="28" rx="3" fill="#c8d1da" stroke="#3e4d5b" stroke-width="1.4"/>
+    <rect x="8" y="9" width="32" height="19" rx="1.2" fill="url(#screen)"/>
+    <path d="M10 23 C 17 15 22 22 29 14 C 32 11 36 11 39 13 L 39 27 L 10 27 Z" fill="#8ed6f4" opacity="0.25"/>
+    <rect x="19" y="33" width="10" height="5" fill="#8f9ca9"/>
+    <rect x="11" y="38" width="26" height="4.5" rx="2" fill="#b7c2cc" stroke="#50606f" stroke-width="1"/>
+    <circle cx="34" cy="40.2" r="1" fill="#4ade80"/>
+  </g>
+    <text x="50" y="75" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Computer</text>
+  </g>
+  <g>
+    
+  <g transform="translate(26 92)" filter="url(#iconShadow)">
+    <rect x="11" y="21" width="27" height="20" fill="#f2e0bb" stroke="#6a5638" stroke-width="1.3"/>
+    <path d="M24 6 L 45 23 L 3 23 Z" fill="#c23b2f" stroke="#701c16" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M24 9 L 39 21.5 L 9 21.5 Z" fill="#e05a45" opacity="0.55"/>
+    <rect x="31" y="9" width="5" height="9" fill="#9a6b4a" stroke="#6a5638" stroke-width="1"/>
+    <rect x="19.5" y="28" width="9" height="13" fill="#2e6fa8" stroke="#173f63" stroke-width="1.2"/>
+    <circle cx="26.3" cy="35" r="0.9" fill="#ffe6a3"/>
+    <rect x="31" y="28" width="5.5" height="6" fill="#8bd0f0" stroke="#3c6f92" stroke-width="1"/>
+  </g>
+    <text x="50" y="151" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Home</text>
+  </g>
+  <g>
+    <g filter="url(#iconShadow)">
+  <g transform="translate(26 168) scale(1)">
+    <path d="M5 12 C 5 9.8 6.8 8 9 8 L 19 8 L 23 12 L 39 12 C 41.2 12 43 13.8 43 16 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderBack)" stroke="#12395f" stroke-width="1.3"/>
+    <rect x="14" y="13" width="21" height="14" rx="1" fill="#f8f4e8" stroke="#b7ad98" stroke-width="1"/>
+    <path d="M17 18 H 31 M 17 22 H 28" stroke="#9a927f" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M5 17 L 43 17 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderFront)" stroke="#12395f" stroke-width="1.3"/>
+    <path d="M8 19.5 L 40 19.5" stroke="#b9e0fb" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M8 37.5 L 40 37.5" stroke="#10385f" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g></g>
+    <text x="50" y="227" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Projects</text>
+  </g>
+  <g>
+    
+  <g transform="translate(26 244)" filter="url(#iconShadow)">
+    <rect x="4" y="7" width="40" height="33" rx="3" fill="#dfe4e9" stroke="#374552" stroke-width="1.4"/>
+    <path d="M4 10 C 4 8.3 5.3 7 7 7 L 41 7 C 42.7 7 44 8.3 44 10 L 44 16 L 4 16 Z" fill="url(#titleActive)"/>
+    <rect x="7" y="18.5" width="34" height="18.5" rx="1" fill="#0f1b28"/>
+    <text x="11" y="31.5" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#f6f1e5">&gt;_</text>
+    <rect x="28" y="24.5" width="5" height="8" fill="#ff8a3d"/>
+  </g>
+    <text x="50" y="303" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Terminal</text>
+  </g>
+  <g>
+    
+  <g transform="translate(26 320)" filter="url(#iconShadow)">
+    <rect x="5" y="7" width="38" height="35" rx="3" fill="#f8f5ee" stroke="#415466" stroke-width="1.4"/>
+    <path d="M5 10 C 5 8.3 6.3 7 8 7 L 40 7 C 41.7 7 43 8.3 43 10 L 43 17 L 5 17 Z" fill="url(#titleActive)"/>
+    <circle cx="9.5" cy="12" r="1.1" fill="#f7f4ec" opacity="0.8"/>
+    <text x="15" y="14.4" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="5.4" font-weight="700" fill="#ffffff" letter-spacing="0.3">CONTRIBUTIONS</text>
+    <rect x="11" y="21" width="5" height="4.8" rx="0.8" fill="#2f6fa8"/><rect x="17.6" y="21" width="5" height="4.8" rx="0.8" fill="#f0a15a"/><rect x="24.2" y="21" width="5" height="4.8" rx="0.8" fill="#1f527f"/><rect x="11" y="27.4" width="5" height="4.8" rx="0.8" fill="#3b7fb7"/><rect x="17.6" y="27.4" width="5" height="4.8" rx="0.8" fill="#f6c177"/><rect x="24.2" y="27.4" width="5" height="4.8" rx="0.8" fill="#5fa5d6"/><rect x="30.799999999999997" y="27.4" width="5" height="4.8" rx="0.8" fill="#4f93c9"/><rect x="17.6" y="33.8" width="5" height="4.8" rx="0.8" fill="#2f6fa8"/><rect x="24.2" y="33.8" width="5" height="4.8" rx="0.8" fill="#f0a15a"/><rect x="30.799999999999997" y="33.8" width="5" height="4.8" rx="0.8" fill="#1f527f"/>
+    <g transform="translate(32.5 31) rotate(-12)">
+      <path d="M0 4 C -7 -1 -3 -8 2 -5 C 6 -2 2 3 -1 1" fill="none" stroke="#d9541e" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+    <text x="50" y="379" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Chakra Map</text>
+  </g>
+  <g>
+    
+  <g transform="translate(26 396)" filter="url(#iconShadow)">
+    <path d="M14 16 L 34 16 L 31 42 L 17 42 Z" fill="url(#bin)" stroke="#46535f" stroke-width="1.4"/>
+    <path d="M19 20 L 20 38 M 24 20 L 24 38 M 29 20 L 28 38" stroke="#6e7c89" stroke-opacity="0.65" stroke-width="1.2"/>
+    <rect x="10.5" y="11" width="27" height="5.5" rx="2.2" fill="#c4ced7" stroke="#46535f" stroke-width="1.3"/>
+    <path d="M19 11 L 19 7.5 C 19 6.4 19.9 5.5 21 5.5 L 27 5.5 C 28.1 5.5 29 6.4 29 7.5 L 29 11" fill="none" stroke="#46535f" stroke-width="1.5"/>
+    <path d="M15 13.5 L 20 4 L 27 8 L 25 13.5 Z" fill="#fbf6ea" stroke="#b9ad96" stroke-width="1"/>
+  </g>
+    <text x="50" y="455" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#f4fbff" stroke="#052039" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">Trash</text>
+  </g>
+  
+  <g filter="url(#winShadow)">
+    <rect x="86" y="112" width="332" height="382" rx="6" fill="#f6f4ee" stroke="#4e6176" stroke-width="1.2"/>
+    <path d="M86 118 C 86 114.7 88.7 112 92 112 L 412 112 C 415.3 112 418 114.7 418 118 L 418 140 L 86 140 Z" fill="url(#titleIdle)"/>
+    <rect x="86" y="140" width="332" height="20" fill="#efede7"/>
+    <line x1="86" y1="160" x2="418" y2="160" stroke="#c7c3ba"/>
+    <text x="110" y="131" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.6" font-weight="700" fill="#ffffff">Projects — File Manager</text>
+    <g opacity="0.85">
+      <circle cx="374" cy="126" r="6.5" fill="#cfd6de" stroke="#53657a"/>
+      <rect x="371" y="127" width="6" height="1.4" fill="#46586c"/>
+      <circle cx="392" cy="126" r="6.5" fill="#cfd6de" stroke="#53657a"/>
+      <rect x="389.2" y="123.2" width="5.6" height="5.6" fill="none" stroke="#46586c" stroke-width="1.3"/>
+      <circle cx="410" cy="126" r="6.5" fill="#d8c5c1" stroke="#53657a"/>
+    </g>
+    <text x="98" y="154" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="9.4" fill="#4f5b67">File   Edit   View   Go   Bookmarks   Help</text>
+    <rect x="86" y="160" width="126" height="334" fill="#dfe6ee"/>
+    <line x1="212" y1="160" x2="212" y2="494" stroke="#b2bdc8"/>
+    <text x="98" y="180" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="8.6" font-weight="700" fill="#667687" letter-spacing="0.6">PLACES</text>
+    <g font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="10.8" fill="#33404d">
+      <rect x="92" y="190" width="7" height="6" rx="1" fill="#c23b2f"/>
+      <text x="106" y="202">Home</text>
+      <rect x="92" y="214" width="114" height="22" rx="2" fill="#3c79b4"/>
+      <path d="M97 220 h 8 l 2.5 2 h 5 v 6 h -15.5 z" fill="#f3d37a"/>
+      <text x="118" y="229" fill="#ffffff" font-weight="700">Projects</text>
+      <rect x="94" y="242" width="10" height="10" rx="5" fill="#4b5561"/>
+      <text x="110" y="252">GitHub</text>
+      <rect x="94" y="268" width="10" height="10" rx="5" fill="#7f8b97"/>
+      <text x="110" y="278">Trash</text>
+    </g>
+    <rect x="212" y="160" width="206" height="26" fill="#f4f2ec"/>
+    <line x1="212" y1="186" x2="418" y2="186" stroke="#d6d2c8"/>
+    <rect x="212" y="186" width="206" height="308" fill="#fbfaf7"/>
+    
+  <g transform="translate(216 200) scale(0.8)">
+    <path d="M5 12 C 5 9.8 6.8 8 9 8 L 19 8 L 23 12 L 39 12 C 41.2 12 43 13.8 43 16 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderBack)" stroke="#12395f" stroke-width="1.3"/>
+    <rect x="14" y="13" width="21" height="14" rx="1" fill="#f8f4e8" stroke="#b7ad98" stroke-width="1"/>
+    <path d="M17 18 H 31 M 17 22 H 28" stroke="#9a927f" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M5 17 L 43 17 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderFront)" stroke="#12395f" stroke-width="1.3"/>
+    <path d="M8 19.5 L 40 19.5" stroke="#b9e0fb" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M8 37.5 L 40 37.5" stroke="#10385f" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+    <text x="235" y="251" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="8.8" fill="#3a4652">kamui</text>
+    
+  <g transform="translate(216 258) scale(0.8)">
+    <path d="M5 12 C 5 9.8 6.8 8 9 8 L 19 8 L 23 12 L 39 12 C 41.2 12 43 13.8 43 16 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderBack)" stroke="#12395f" stroke-width="1.3"/>
+    <rect x="14" y="13" width="21" height="14" rx="1" fill="#f8f4e8" stroke="#b7ad98" stroke-width="1"/>
+    <path d="M17 18 H 31 M 17 22 H 28" stroke="#9a927f" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M5 17 L 43 17 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderFront)" stroke="#12395f" stroke-width="1.3"/>
+    <path d="M8 19.5 L 40 19.5" stroke="#b9e0fb" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M8 37.5 L 40 37.5" stroke="#10385f" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+    <text x="235" y="309" text-anchor="middle" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="8.8" fill="#3a4652">goimg</text>
+    
+  <g transform="translate(216 316) scale(0.8)">
+    <path d="M5 12 C 5 9.8 6.8 8 9 8 L 19 8 L 23 12 L 39 12 C 41.2 12 43 13.8 43 16 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderBack)" stroke="#12395f" stroke-width="1.3"/>
+    <rect x="14" y="13" width="21" height="14" rx="1" fill="#f8f4e8" stroke="#b7ad98" stroke-width="1"/>
+    <path d="M17 18 H 31 M 17 22 H 28" stroke="#9a927f" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M5 17 L 43 17 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#folderFront)" stroke="#12395f" stroke-width="1.3"/>
+    <path d="M8 19.5 L 40 19.5" stroke="#b9e0fb" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M8 37.5 L 40 37.5" stroke="#10385f" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+  </g>
+  
+  <g filter="url(#winShadow)">
+    <rect x="258" y="46" width="660" height="412" rx="6" fill="#fbfaf5" stroke="#1b4a7c" stroke-width="1.3"/>
+    <path d="M258 52 C 258 48.7 260.7 46 264 46 L 912 46 C 915.3 46 918 48.7 918 52 L 918 74 L 258 74 Z" fill="url(#titleActive)"/>
+    <line x1="259" y1="74.6" x2="917" y2="74.6" stroke="#143a65" stroke-width="1.2"/>
+    <path d="M262 51 L 914 51" stroke="#b9dcf5" stroke-opacity="0.5" stroke-width="1"/>
+    <g transform="translate(269 54) scale(0.4)">
+      <rect x="0" y="0" width="44" height="44" rx="5" fill="#f5f2ea"/>
+      <path d="M2 8 C 2 3 5 1 9 1 L 35 1 C 39 1 42 3 42 8 L 42 17 L 2 17 Z" fill="#2f6fab"/>
+      <rect x="6" y="21" width="32" height="17" fill="#102033"/>
+      <text x="11" y="34" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#f6f1e5">&gt;_</text>
+    </g>
+    <text x="293" y="65" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="700" fill="#ffffff" stroke="#123a67" stroke-width="0.4" paint-order="stroke">saksham@shrike: ~</text>
+    
+    <g>
+      <circle cx="874" cy="60" r="7" fill="url(#btnGlass)" stroke="#163d6b" stroke-width="1"/>
+      <rect x="870.8" y="61.2" width="6.4" height="1.6" fill="#23425f"/>
+      <circle cx="893" cy="60" r="7" fill="url(#btnGlass)" stroke="#163d6b" stroke-width="1"/>
+      <rect x="890.1" y="57.1" width="5.8" height="5.8" fill="none" stroke="#23425f" stroke-width="1.4"/>
+      <circle cx="912" cy="60" r="7" fill="url(#btnClose)" stroke="#163d6b" stroke-width="1"/>
+      <path d="M909.5 57.5 L914.5 62.5 M914.5 57.5 L909.5 62.5" stroke="#4f1c14" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <rect x="259" y="75" width="658" height="382" fill="#fbfaf5" rx="0"/>
+    <rect x="259" y="75" width="658" height="24" fill="#f4f1e8" opacity="0.55"/>
+    <line x1="276" y1="88" x2="276" y2="448" stroke="#e4e0d4" stroke-width="1"/>
+    <text x="278" y="100" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531"><tspan fill="#1f5f99" font-weight="700">saksham@shrike:~$</tspan> ./chakra --whoami</text>
+    <text x="278" y="119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531">Saksham Gupta · CSE @ JIIT Noida · designer + developer</text>
+    <text x="278" y="157" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531"><tspan fill="#1f5f99" font-weight="700">saksham@shrike:~$</tspan> ls projects/</text>
+    <text x="278" y="176" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531">classroom-bulk-downloader/  kamui/      sharesplit/</text>
+    <text x="278" y="195" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531">lan-transfer-buddy/         goimg/      rootquest/</text>
+    <text x="278" y="233" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531"><tspan fill="#1f5f99" font-weight="700">saksham@shrike:~$</tspan> ./chakra --spin</text>
+    <text x="296" y="252" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.:+*#*+:.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="296" y="271" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;.+#@@@@@@@@#+.&#160;&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="296" y="290" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;:#@@@@#*++*#@@@@:&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="296" y="309" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#ea580c" xml:space="preserve">&#160;&#160;+@@@#:.&#160;&#160;..&#160;&#160;.:#@@@+&#160;&#160;&#160;</text>
+    <text x="296" y="328" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#ea580c" xml:space="preserve">&#160;&#160;*@@*:&#160;&#160;&#160;.::.&#160;&#160;&#160;:*@@*&#160;&#160;&#160;</text>
+    <text x="296" y="347" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#ea580c" xml:space="preserve">&#160;&#160;+@@@#:.&#160;&#160;..&#160;&#160;.:#@@@+&#160;&#160;&#160;</text>
+    <text x="296" y="366" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;:#@@@@#*++*#@@@@:&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="296" y="385" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;.+#@@@@@@@@#+.&#160;&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="296" y="404" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#c2410c" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.:+*#*+:.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+    <text x="278" y="423" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="13.4" fill="#1b2531"><tspan fill="#1f5f99" font-weight="700">saksham@shrike:~$</tspan> <tspan class="cursor" fill="#1b2531">█</tspan></text>
+    <text x="532" y="266" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.6" font-weight="700" fill="#b43a10">chakra/9.1</text>
+    <text x="532" y="287" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.4" fill="#1b2531"><tspan fill="#6b7785">repos  </tspan>06 shipped</text>
+    <text x="532" y="305" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.4" fill="#1b2531"><tspan fill="#6b7785">contrib</tspan> 510 this year</text>
+    <text x="532" y="323" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.4" fill="#1b2531"><tspan fill="#6b7785">streak </tspan>10d longest</text>
+    <text x="532" y="341" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.4" fill="#1b2531"><tspan fill="#6b7785">stack  </tspan>go · ts · c#</text>
+    <text x="532" y="359" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="12.4" fill="#1b2531"><tspan fill="#6b7785">mode   </tspan>sage</text>
+    <text x="888" y="441" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="11.4" font-weight="700" fill="#d9541e" opacity="0.85">( @ )~</text>
+  </g>
+  
+  <g filter="url(#winShadow)">
+    <rect x="0" y="556" width="960" height="44" fill="url(#panel)"/>
+    <line x1="0" y1="556.5" x2="960" y2="556.5" stroke="#ffffff" stroke-opacity="0.9"/>
+    <line x1="0" y1="557.5" x2="960" y2="557.5" stroke="#a39c91"/>
+    <rect x="6" y="562" width="106" height="32" rx="3" fill="url(#panelButton)" stroke="#8d877d"/>
+    <path d="M8 565 H 110" stroke="#ffffff" stroke-opacity="0.9"/>
+    
+  <g transform="translate(22 575) scale(0.52)">
+    <ellipse cx="1" cy="10" rx="22" ry="6.5" fill="#4d0c09" opacity="0.35"/>
+    <ellipse cx="0" cy="7" rx="21" ry="6.5" fill="url(#hatBrim)"/>
+    <path d="M-13 6 C -15 -4 -11 -15 0 -20 C 11 -15 15 -4 13 6 C 8 10 -8 10 -13 6 Z" fill="url(#hatCrown)"/>
+    <path d="M-12.5 3.5 C -6 7.2 6 7.2 12.5 3.5 L 13 6.5 C 7 10 -7 10 -13 6.5 Z" fill="#7a130f"/>
+    <path d="M-7 -12 C -4 -16 0 -17.5 3 -18" fill="none" stroke="#ffb09f" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+    <text x="37" y="583" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#24272b">Main Menu</text>
+    <line x1="120" y1="564" x2="120" y2="592" stroke="#b3ada3"/>
+    <line x1="121" y1="564" x2="121" y2="592" stroke="#f8f5ef"/>
+    <g transform="translate(128 567)"><rect width="22" height="22" rx="2.5" fill="#2d6ca8" stroke="#173f68"/><rect x="3" y="5" width="16" height="11" rx="1" fill="#0d1a27"/><text x="6" y="13" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="7" font-weight="700" fill="#f8f4e9">&gt;_</text></g>
+    <g transform="translate(158 567)"><path d="M2 6 L 8 6 L 10.5 8 H 20 V 19 H 2 Z" fill="#3a7fbf" stroke="#153d63"/><path d="M2 9 H 20 V 19 H 2 Z" fill="#5da2d8" stroke="#153d63"/></g>
+    <g transform="translate(188 567)"><circle cx="11" cy="11" r="9" fill="#3f8ccc" stroke="#173f68"/><ellipse cx="11" cy="11" rx="4" ry="9" fill="none" stroke="#cfe9fa" stroke-opacity="0.8"/><path d="M2 11 H 20 M 4 6.5 H 18 M 4 15.5 H 18" stroke="#cfe9fa" stroke-opacity="0.75" fill="none"/></g>
+    <line x1="218" y1="564" x2="218" y2="592" stroke="#b3ada3"/>
+    <line x1="219" y1="564" x2="219" y2="592" stroke="#f8f5ef"/>
+    <g>
+      <rect x="226" y="563" width="166" height="30" rx="3" fill="url(#taskPressed)" stroke="#7e786f"/>
+      <g transform="translate(234 568)"><rect width="18" height="18" rx="2" fill="#2867a2" stroke="#173f68"/><rect x="2.5" y="4" width="13" height="9" fill="#0d1a27"/><text x="4.8" y="10.8" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" font-size="5.6" font-weight="700" fill="#f8f4e9">&gt;_</text></g>
+      <text x="256" y="582" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="10.8" font-weight="700" fill="#22262b">saksham@shrike: ~</text>
+    </g>
+    <g>
+      <rect x="398" y="563" width="98" height="30" rx="3" fill="url(#panelButton)" stroke="#99938a"/>
+      <g transform="translate(406 568)"><path d="M1 4 L 6 4 L 8 6 H 16 V 15 H 1 Z" fill="#3a7fbf" stroke="#153d63"/><path d="M1 6.5 H 16 V 15 H 1 Z" fill="#5da2d8" stroke="#153d63"/></g>
+      <text x="426" y="582" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="10.8" fill="#2b3036">Projects</text>
+    </g>
+    <line x1="678" y1="564" x2="678" y2="592" stroke="#b3ada3"/>
+    <line x1="679" y1="564" x2="679" y2="592" stroke="#f8f5ef"/>
+    <g>
+      <rect x="692" y="565" width="48" height="26" rx="2" fill="#bfb9ae" stroke="#8e887e"/>
+      <rect x="696" y="569" width="18" height="8" rx="1" fill="#3c79b4"/>
+      <rect x="717" y="569" width="18" height="8" rx="1" fill="#dedad2"/>
+      <rect x="696" y="579" width="18" height="8" rx="1" fill="#dedad2"/>
+      <rect x="717" y="579" width="18" height="8" rx="1" fill="#dedad2"/>
+    </g>
+    <line x1="752" y1="564" x2="752" y2="592" stroke="#b3ada3"/>
+    <line x1="753" y1="564" x2="753" y2="592" stroke="#f8f5ef"/>
+    <g transform="translate(766 568)">
+      <path d="M2 9 H 7 L 13 4 V 18 L 7 13 H 2 Z" fill="#4e5b68"/>
+      <path d="M16 8 C 18 10 18 12 16 14" fill="none" stroke="#4e5b68" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M19 5.5 C 22.5 9 22.5 13 19 16.5" fill="none" stroke="#4e5b68" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(792 568)">
+      <rect x="1" y="3" width="8" height="14" rx="1.5" fill="#4e5b68"/>
+      <rect x="3" y="5" width="4" height="3" fill="#9ed46a"/>
+      <rect x="9.5" y="7" width="2" height="6" fill="#4e5b68"/>
+    </g>
+    <line x1="816" y1="564" x2="816" y2="592" stroke="#b3ada3"/>
+    <line x1="817" y1="564" x2="817" y2="592" stroke="#f8f5ef"/>
+    <text x="950" y="583" text-anchor="end" font-family="Tahoma, Verdana, 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" fill="#262a2f">Wed Dec 30, 3:42 PM</text>
+  </g>
+</svg>

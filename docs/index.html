@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a3a5e">
+  <meta name="description" content="Saksham Gupta's profile as a Red Hat 9 / GNOME 2 desktop: working terminal, project files, chakra map, and an about window.">
+  <title>Shrike Linux 9 — Saksham Gupta's desktop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#57b6e6"/><stop offset="1" stop-color="#0f3f6a"/>
+      </linearGradient>
+      <linearGradient id="g-title" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7db8e6"/><stop offset=".5" stop-color="#2c6cab"/><stop offset="1" stop-color="#173f70"/>
+      </linearGradient>
+      <linearGradient id="g-folder-front" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6fb4e8"/><stop offset=".45" stop-color="#3c84c4"/><stop offset="1" stop-color="#245f9c"/>
+      </linearGradient>
+      <linearGradient id="g-folder-back" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2867a2"/><stop offset="1" stop-color="#194b7d"/>
+      </linearGradient>
+      <linearGradient id="g-hat-crown" x1="0" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#f05a45"/><stop offset=".5" stop-color="#c92d23"/><stop offset="1" stop-color="#8e1813"/>
+      </linearGradient>
+      <linearGradient id="g-hat-brim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c83025"/><stop offset="1" stop-color="#7c120e"/>
+      </linearGradient>
+      <linearGradient id="g-bin" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e3e9ee"/><stop offset=".45" stop-color="#b7c2cd"/><stop offset="1" stop-color="#7f8c99"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dfe6ee"/><stop offset="1" stop-color="#b2c0ce"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="icon-computer" viewBox="0 0 48 48">
+      <rect x="4" y="5" width="40" height="28" rx="3" fill="#c8d1da" stroke="#3e4d5b" stroke-width="1.4"/>
+      <rect x="8" y="9" width="32" height="19" rx="1.2" fill="url(#g-screen)"/>
+      <path d="M10 23 C 17 15 22 22 29 14 C 32 11 36 11 39 13 L 39 27 L 10 27 Z" fill="#8ed6f4" opacity=".25"/>
+      <rect x="19" y="33" width="10" height="5" fill="#8f9ca9"/>
+      <rect x="11" y="38" width="26" height="4.5" rx="2" fill="#b7c2cc" stroke="#50606f"/>
+      <circle cx="34" cy="40.2" r="1" fill="#4ade80"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 48 48">
+      <rect x="11" y="21" width="27" height="20" fill="#f2e0bb" stroke="#6a5638" stroke-width="1.3"/>
+      <path d="M24 6 L 45 23 L 3 23 Z" fill="#c23b2f" stroke="#701c16" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M24 9 L 39 21.5 L 9 21.5 Z" fill="#e05a45" opacity=".55"/>
+      <rect x="31" y="9" width="5" height="9" fill="#9a6b4a" stroke="#6a5638"/>
+      <rect x="19.5" y="28" width="9" height="13" fill="#2e6fa8" stroke="#173f63" stroke-width="1.2"/>
+      <circle cx="26.3" cy="35" r=".9" fill="#ffe6a3"/>
+      <rect x="31" y="28" width="5.5" height="6" fill="#8bd0f0" stroke="#3c6f92"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 48 48">
+      <path d="M5 12 C 5 9.8 6.8 8 9 8 L 19 8 L 23 12 L 39 12 C 41.2 12 43 13.8 43 16 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#g-folder-back)" stroke="#12395f" stroke-width="1.3"/>
+      <rect x="14" y="13" width="21" height="14" rx="1" fill="#f8f4e8" stroke="#b7ad98"/>
+      <path d="M17 18 H 31 M 17 22 H 28" stroke="#9a927f" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M5 17 L 43 17 L 43 36 C 43 38.2 41.2 40 39 40 L 9 40 C 6.8 40 5 38.2 5 36 Z" fill="url(#g-folder-front)" stroke="#12395f" stroke-width="1.3"/>
+      <path d="M8 19.5 L 40 19.5" stroke="#b9e0fb" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-terminal" viewBox="0 0 48 48">
+      <rect x="4" y="7" width="40" height="33" rx="3" fill="#dfe4e9" stroke="#374552" stroke-width="1.4"/>
+      <path d="M4 10 C 4 8.3 5.3 7 7 7 L 41 7 C 42.7 7 44 8.3 44 10 L 44 16 L 4 16 Z" fill="url(#g-title)"/>
+      <rect x="7" y="18.5" width="34" height="18.5" rx="1" fill="#0f1b28"/>
+      <path d="M11 26 L 15 29.5 L 11 33 M 18 33 H 23" fill="none" stroke="#f6f1e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="24.5" width="5" height="8" fill="#ff8a3d"/>
+    </symbol>
+    <symbol id="icon-map" viewBox="0 0 48 48">
+      <rect x="5" y="7" width="38" height="35" rx="3" fill="#f8f5ee" stroke="#415466" stroke-width="1.4"/>
+      <path d="M5 10 C 5 8.3 6.3 7 8 7 L 40 7 C 41.7 7 43 8.3 43 10 L 43 17 L 5 17 Z" fill="url(#g-title)"/>
+      <g fill="#3b7fb7">
+        <rect x="11" y="21" width="5" height="4.8" rx=".8"/><rect x="17.6" y="21" width="5" height="4.8" rx=".8" fill="#f0a15a"/><rect x="24.2" y="21" width="5" height="4.8" rx=".8" fill="#1f527f"/><rect x="30.8" y="21" width="5" height="4.8" rx=".8" fill="#5fa5d6"/>
+        <rect x="11" y="27.4" width="5" height="4.8" rx=".8" fill="#4f93c9"/><rect x="24.2" y="27.4" width="5" height="4.8" rx=".8" fill="#f6c177"/><rect x="30.8" y="27.4" width="5" height="4.8" rx=".8" fill="#d9773f"/>
+        <rect x="11" y="33.8" width="5" height="4.8" rx=".8" fill="#1f527f"/><rect x="17.6" y="33.8" width="5" height="4.8" rx=".8" fill="#3b7fb7"/><rect x="24.2" y="33.8" width="5" height="4.8" rx=".8" fill="#5fa5d6"/><rect x="30.8" y="33.8" width="5" height="4.8" rx=".8" fill="#f0a15a"/>
+      </g>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 48 48">
+      <path d="M14 16 L 34 16 L 31 42 L 17 42 Z" fill="url(#g-bin)" stroke="#46535f" stroke-width="1.4"/>
+      <path d="M19 20 L 20 38 M 24 20 L 24 38 M 29 20 L 28 38" stroke="#6e7c89" stroke-opacity=".65" stroke-width="1.2"/>
+      <rect x="10.5" y="11" width="27" height="5.5" rx="2.2" fill="#c4ced7" stroke="#46535f" stroke-width="1.3"/>
+      <path d="M19 11 L 19 7.5 C 19 6.4 19.9 5.5 21 5.5 L 27 5.5 C 28.1 5.5 29 6.4 29 7.5 L 29 11" fill="none" stroke="#46535f" stroke-width="1.5"/>
+      <path d="M15 13.5 L 20 4 L 27 8 L 25 13.5 Z" fill="#fbf6ea" stroke="#b9ad96"/>
+    </symbol>
+    <symbol id="icon-about" viewBox="0 0 48 48">
+      <path d="M10 5 H 31 L 39 13 V 43 H 10 Z" fill="#fbf7ec" stroke="#4f5f6f" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M31 5 V 13 H 39 Z" fill="#d7dee5" stroke="#4f5f6f" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M15 19 H 33 M 15 24 H 33 M 15 29 H 28 M 15 34 H 24" stroke="#5d6b79" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M31 35 C 27 32.5 29 28 32 29.5 C 35 31 32.5 34.5 30.5 33" fill="none" stroke="#d9541e" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="#3f8ccc" stroke="#173f68" stroke-width="1.6"/>
+      <ellipse cx="24" cy="24" rx="8" ry="18" fill="none" stroke="#cfe9fa" stroke-opacity=".8" stroke-width="1.3"/>
+      <path d="M6 24 H 42 M 9 15 H 39 M 9 33 H 39" stroke="#cfe9fa" stroke-opacity=".75" stroke-width="1.3" fill="none"/>
+    </symbol>
+    <symbol id="icon-hat" viewBox="-24 -24 48 40">
+      <ellipse cx="0" cy="8" rx="21" ry="6.5" fill="url(#g-hat-brim)"/>
+      <path d="M-13 6 C -15 -4 -11 -15 0 -20 C 11 -15 15 -4 13 6 C 8 10 -8 10 -13 6 Z" fill="url(#g-hat-crown)"/>
+      <path d="M-12.5 3.5 C -6 7.2 6 7.2 12.5 3.5 L 13 6.5 C 7 10 -7 10 -13 6.5 Z" fill="#7a130f"/>
+      <path d="M-7 -12 C -4 -16 0 -17.5 3 -18" fill="none" stroke="#ffb09f" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 48 48">
+      <path d="M11 5 H 30 L 38 13 V 43 H 11 Z" fill="#fbf7ec" stroke="#586878" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M30 5 V 13 H 38 Z" fill="#d7dee5" stroke="#586878"/>
+      <path d="M17 21 H 32 M 17 26 H 32 M 17 31 H 27" stroke="#8592a0" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-chakra" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17" fill="#17293b" stroke="#d9541e" stroke-width="2"/>
+      <path d="M24 19 C 33 17 35 29 27 32 C 19 35 13 26 18 20 C 22 15 31 18 30 25 C 29 31 21 31 20 25 C 19 21 23 19 26 22" fill="none" stroke="#ff9a4d" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div id="boot" class="boot" role="dialog" aria-modal="true" aria-label="Booting Shrike Linux 9">
+    <div class="boot-inner">
+      <svg class="boot-hat" aria-hidden="true"><use href="#icon-hat"></use></svg>
+      <h1>Shrike Linux <span>9</span></h1>
+      <p class="boot-sub">Bluecurve edition · kernel 2.4.20-8</p>
+      <pre id="bootLog" class="boot-log" aria-hidden="true"></pre>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
+      <button type="button" id="bootSkip" class="boot-skip">press any key to skip</button>
+    </div>
+  </div>
+
+  <div id="screen" class="screen">
+    <main id="desktop" class="desktop" aria-label="Desktop">
+      <div id="desktopIcons" class="desktop-icons" aria-label="Desktop icons"></div>
+      <div id="windows" class="windows"></div>
+      <button type="button" id="leafMark" class="leaf-mark" title="hidden leaf" aria-label="A tiny orange leaf spiral. Open Trash.">( @ )~</button>
+    </main>
+
+    <div id="startMenu" class="start-menu" hidden aria-label="Main menu">
+      <div class="menu-head">
+        <svg class="ico" aria-hidden="true"><use href="#icon-hat"></use></svg>
+        <div><strong>Shrike Linux 9</strong><span>saksham@shrike</span></div>
+      </div>
+      <div class="menu-section">Programs</div>
+      <button type="button" class="menu-item" data-app="terminal"><svg class="ico" aria-hidden="true"><use href="#icon-terminal"></use></svg><span>Terminal</span><kbd>bash</kbd></button>
+      <button type="button" class="menu-item" data-app="files"><svg class="ico" aria-hidden="true"><use href="#icon-folder"></use></svg><span>Projects</span><kbd>files</kbd></button>
+      <button type="button" class="menu-item" data-app="map"><svg class="ico" aria-hidden="true"><use href="#icon-map"></use></svg><span>Chakra Map</span><kbd>year</kbd></button>
+      <button type="button" class="menu-item" data-app="about"><svg class="ico" aria-hidden="true"><use href="#icon-about"></use></svg><span>About Saksham</span><kbd>txt</kbd></button>
+      <div class="menu-section">Places</div>
+      <a class="menu-item" id="menuGithub" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#icon-globe"></use></svg><span>GitHub</span><kbd>↗</kbd></a>
+      <a class="menu-item" id="menuLinkedin" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#icon-globe"></use></svg><span>LinkedIn</span><kbd>↗</kbd></a>
+      <a class="menu-item" id="menuEmail"><svg class="ico" aria-hidden="true"><use href="#icon-file"></use></svg><span>Email</span><kbd>↗</kbd></a>
+      <div class="menu-section">System</div>
+      <button type="button" class="menu-item" id="rebootBtn"><svg class="ico" aria-hidden="true"><use href="#icon-chakra"></use></svg><span>Reboot</span><kbd>↻</kbd></button>
+    </div>
+
+    <div id="contextMenu" class="context-menu" hidden role="menu">
+      <button type="button" data-app="terminal" role="menuitem">Open Terminal</button>
+      <button type="button" data-app="files" role="menuitem">Open Projects</button>
+      <button type="button" data-app="map" role="menuitem">Open Chakra Map</button>
+      <hr>
+      <button type="button" id="ctxReboot" role="menuitem">Reboot…</button>
+    </div>
+
+    <footer class="panel" aria-label="Panel">
+      <button type="button" id="menuBtn" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="startMenu">
+        <svg class="ico" aria-hidden="true"><use href="#icon-hat"></use></svg>
+        <span>Main Menu</span>
+      </button>
+      <span class="panel-sep" aria-hidden="true"></span>
+      <div class="quick-launch" aria-label="Quick launch">
+        <button type="button" data-app="terminal" title="Terminal" aria-label="Open Terminal"><svg class="ico" aria-hidden="true"><use href="#icon-terminal"></use></svg></button>
+        <button type="button" data-app="files" title="Projects" aria-label="Open Projects"><svg class="ico" aria-hidden="true"><use href="#icon-folder"></use></svg></button>
+        <button type="button" data-app="about" title="About Saksham" aria-label="Open About Saksham"><svg class="ico" aria-hidden="true"><use href="#icon-about"></use></svg></button>
+      </div>
+      <span class="panel-sep" aria-hidden="true"></span>
+      <div id="tasks" class="taskbar" aria-label="Open windows"></div>
+      <span class="panel-sep tray-sep" aria-hidden="true"></span>
+      <div class="workspaces" title="Workspaces" aria-hidden="true">
+        <span class="active"></span><span></span><span></span><span></span>
+      </div>
+      <div class="tray" aria-hidden="true">
+        <svg viewBox="0 0 24 20" class="tray-ico"><path d="M2 7 H 7 L 13 2 V 18 L 7 13 H 2 Z" fill="#4e5b68"/><path d="M16 6 C 18 8 18 12 16 14 M 19 3.5 C 22.5 7.5 22.5 12.5 19 16.5" fill="none" stroke="#4e5b68" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 22 22" class="tray-ico"><rect x="1" y="3" width="8" height="16" rx="1.5" fill="#4e5b68"/><rect x="3" y="5" width="4" height="4" fill="#9ed46a"/><rect x="10" y="8" width="2" height="6" fill="#4e5b68"/></svg>
+      </div>
+      <span class="panel-sep" aria-hidden="true"></span>
+      <time id="clock" class="clock">Wed Dec 30, 3:42 PM</time>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Shrike Linux 9 needs JavaScript to boot.</h1>
+      <p>Enable JavaScript, or browse the <a href="https://github.com/Sakshamcozykun">GitHub profile</a> and <a href="https://github.com/Sakshamcozykun?tab=repositories">repositories</a> directly.</p>
+    </div>
+  </noscript>
+
+  <script src="data.js" defer></script>
+  <script src="desktop.js" defer></script>
+</body>
+</html>

@@ -2,12 +2,13 @@
 // Usage: node scripts/chakra-map.mjs [--mock]
 // In CI it needs GH_TOKEN (or GITHUB_TOKEN); without one, CI refuses to run
 // so sample data can never overwrite the real map.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const README = resolve(ROOT, 'README.md');
+const MAP_JSON = resolve(ROOT, 'docs', 'chakra.json');
 const START = '<!-- chakra:start -->';
 const END = '<!-- chakra:end -->';
 
@@ -115,7 +116,7 @@ function renderMap(weeks, { sample = false } = {}) {
     `density  . : + * # @   ${sample ? 'sample data' : `through ${lastDate}`}`.trimEnd(),
   );
 
-  return { text: lines.join('\n'), total, activeDays, current, longest, best };
+  return { text: lines.join('\n'), total, activeDays, current, longest, best, lastDate, sample };
 }
 
 function mockWeeks() {
@@ -193,6 +194,24 @@ function updateReadme(block) {
   return true;
 }
 
+function updateMapJson(map) {
+  const payload = {
+    text: map.text,
+    total: map.total,
+    activeDays: map.activeDays,
+    current: map.current,
+    longest: map.longest,
+    best: map.best,
+    lastDate: map.lastDate,
+    sample: map.sample,
+  };
+  const next = `${JSON.stringify(payload, null, 2)}\n`;
+  if (existsSync(MAP_JSON) && readFileSync(MAP_JSON, 'utf8') === next) return false;
+  mkdirSync(dirname(MAP_JSON), { recursive: true });
+  writeFileSync(MAP_JSON, next);
+  return true;
+}
+
 export { renderMap, mockWeeks, streakStats, glyphFor };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -204,9 +223,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const weeks = sample ? mockWeeks() : await fetchLiveWeeks();
   const map = renderMap(weeks, { sample });
   const changed = updateReadme(map.text);
+  const jsonChanged = updateMapJson(map);
   console.log(
-    `${changed ? 'updated README.md' : 'README.md is current'}: ${map.total} contributions, ` +
-      `${map.activeDays} active days, longest ${map.longest}d, current ${map.current}d` +
-      `${sample ? ' (sample data)' : ''}`,
+    `${changed ? 'updated README.md' : 'README.md is current'}; ` +
+      `${jsonChanged ? 'updated docs/chakra.json' : 'docs/chakra.json is current'}: ` +
+      `${map.total} contributions, ${map.activeDays} active days, longest ${map.longest}d, ` +
+      `current ${map.current}d${sample ? ' (sample data)' : ''}`,
   );
 }
