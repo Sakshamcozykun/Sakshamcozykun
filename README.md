@@ -22,15 +22,15 @@ I design interfaces, then immediately start wondering how to implement them. I'm
 ```text
      JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC
                    ..      ..            **            ::::++                      ::##          ::  ##..++::**
-Mon                                                  ++..  ::            ..      ......              ..  @@++**
-                                                   **  **::                    ..          ..      ::  ##..  ::
+Mon                                                  ++..  ::            ..      ......    ..        ..  @@++**
+                                                   **  **::                    ..                  ::  ##..  ::
 Wed                                ..  ..              **..**..          ++      ....::            ##    ##**
-                                       ++@@        ++  ::..                      ++  ::..        ..**    ..@@
+                                       ++@@        ++  ::..                      ++  ::..        ..##    ..@@
 Fri          ::    ..    ++                ..      ::..  ..            ::  ..      @@            ..##    ..++
                                        **::            ..  ..        ..                            ##  ::++::
 
 508 contributions in the last year   longest streak 10d   current streak 7d   best day 48
-density  . : + * # @   through 2026-12-30
+density  . : + * # @   through 2026-12-29
 ```
 <!-- chakra:end -->
 
