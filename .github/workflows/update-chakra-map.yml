@@ -1,32 +1,48 @@
 name: update-chakra-map
+
 on:
   schedule:
-    - cron: '0 */6 * * *'        # every 6 hours
-  workflow_dispatch:             # Actions tab > update-chakra-map > Run workflow
+    - cron: '17 */6 * * *' # every 6 hours, off the top of the hour
+  workflow_dispatch:
   push:
-    paths: ['scripts/chakra-map.mjs', 'scripts/lib.mjs']
+    paths:
+      - scripts/chakra-map.mjs
+      - .github/workflows/update-chakra-map.yml
+
 permissions:
   contents: write
+
+concurrency:
+  group: chakra-map
+  cancel-in-progress: false
+
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - name: Draw the chakra map from real contribution data
+        with:
+          node-version: 20
+
+      - name: Redraw the contribution map
         env:
-          # GH_PAT (optional secret, scope read:user) also counts PRIVATE contributions.
-          # Without it the built-in token is used, which still reads your public calendar.
+          # GH_PAT (optional, read:user) also counts private contributions.
+          # Without it, GITHUB_TOKEN still reads the public calendar.
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           PROFILE_LOGIN: ${{ github.repository_owner }}
           CI: 'true'
         run: node scripts/chakra-map.mjs
-      - name: Commit if changed
+
+      - name: Commit if the map changed
         run: |
-          git config user.name "chakra-bot"
-          git config user.email "chakra-bot@users.noreply.github.com"
-          git add assets/chakra-map.svg
-          git diff --cached --quiet && echo "no change" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "map is current"
+            exit 0
+          fi
           git commit -m "chakra map: sync [skip ci]"
           git push

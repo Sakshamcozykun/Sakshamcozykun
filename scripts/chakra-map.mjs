@@ -1,99 +1,212 @@
-// CHAKRA LOG generator: real GitHub contributions -> assets/chakra-map.svg
-// Usage: node scripts/chakra-map.mjs [--mock]      (run by .github/workflows/update-chakra-map.yml)
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
-import { P, Grid, vine, rng, textWidth, svgDoc, esc } from './lib.mjs';
+// Redraws the ASCII contribution map inside README.md between the chakra markers.
+// Usage: node scripts/chakra-map.mjs [--mock]
+// In CI it needs GH_TOKEN (or GITHUB_TOKEN); without one, CI refuses to run
+// so sample data can never overwrite the real map.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const LV = ['#1b2733', P.forest, '#55723f', P.olive, P.olive3];   // LOW -> HIGH chakra
-const PEAK = P.orange;                                             // the very best days
-// Original pixel runner (2 frames): hooded wanderer with an orange scarf. h=hood s=skin e=eye r=scarf w=cloth b=boots
-const SPR = { h: P.olive, s: '#e5cdb0', e: P.black, r: P.orange, w: P.cream, b: P.forest2 };
-const FR = [
-  ['...hhhhhh...', '..hhhhhhhh..', '.hhhhhhhhhh.', '.hhsssssshh.', '.hsessssesh.', '.hhsssssshh.', '..hhssssh...', 'rr.rrrrrr...', '.rrwwwwww...', '...wwwwww...', '...wwwwwss..', '..bb...bb...', '.bb.....bb..'],
-  ['...hhhhhh...', '..hhhhhhhh..', '.hhhhhhhhhh.', '.hhsssssshh.', '.hsessssesh.', '.hhsssssshh.', '..hhssssh...', '.rrrrrrrr...', 'rr.wwwwww...', '...wwwwww...', '..ss.wwww...', '....bbbb....', '....bb.bb...'],
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const README = resolve(ROOT, 'README.md');
+const START = '<!-- chakra:start -->';
+const END = '<!-- chakra:end -->';
+
+const LOGIN = process.env.PROFILE_LOGIN || 'Sakshamcozykun';
+const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+const FORCE_MOCK = process.argv.includes('--mock');
+const IN_CI = Boolean(process.env.CI);
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const DAY_LABELS = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
+
+// Contribution count -> glyph. Zero stays blank so active weeks carry the picture.
+const LEVELS = [
+  { max: 2, glyph: '.' },
+  { max: 4, glyph: ':' },
+  { max: 7, glyph: '+' },
+  { max: 11, glyph: '*' },
+  { max: 19, glyph: '#' },
+  { max: Infinity, glyph: '@' },
 ];
 
-export function mockWeeks() {
-  const r = rng(42), end = new Date(), start = new Date(end); start.setUTCDate(end.getUTCDate() - 364 - end.getUTCDay());
-  const weeks = []; let cur = null, d = new Date(start), hot = 0;
-  while (d <= end) {
-    if (d.getUTCDay() === 0 || !cur) { cur = { contributionDays: [] }; weeks.push(cur); }
-    if (r() < .03) hot = 4 + (r() * 8 | 0);
-    const on = hot > 0 || r() < .12; if (hot > 0) hot--;
-    cur.contributionDays.push({ date: d.toISOString().slice(0, 10), weekday: d.getUTCDay(), contributionCount: on ? 1 + (r() * r() * 9 | 0) : 0 });
-    d = new Date(d.getTime() + 864e5);
+function glyphFor(count) {
+  if (count <= 0) return '  ';
+  return LEVELS.find((level) => count <= level.max).glyph.repeat(2);
+}
+
+function utcDate(isoDate) {
+  return new Date(`${isoDate}T00:00:00Z`);
+}
+
+function addDays(date, days) {
+  const next = new Date(date);
+  next.setUTCDate(next.getUTCDate() + days);
+  return next;
+}
+
+function isoDate(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function streakStats(days) {
+  let longest = 0;
+  let run = 0;
+  for (const day of days) {
+    run = day.contributionCount > 0 ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+
+  // If today has no contributions yet, keep the streak that ends yesterday.
+  let current = 0;
+  let i = days.length - 1;
+  if (i >= 0 && days[i].contributionCount === 0) i -= 1;
+  for (; i >= 0 && days[i].contributionCount > 0; i -= 1) current += 1;
+
+  const best = days.reduce(
+    (top, day) => (day.contributionCount > top.contributionCount ? day : top),
+    days[0] ?? { contributionCount: 0 },
+  );
+
+  return { current, longest, best: best.contributionCount };
+}
+
+function renderMap(weeks, { sample = false } = {}) {
+  const days = weeks
+    .flatMap((week) => week.contributionDays)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (days.length === 0) throw new Error('The contribution calendar returned no days.');
+
+  const total = days.reduce((sum, day) => sum + day.contributionCount, 0);
+  const activeDays = days.filter((day) => day.contributionCount > 0).length;
+  const { current, longest, best } = streakStats(days);
+  const lastDate = days.at(-1).date;
+
+  // Column 0..4 are the weekday labels; week columns start at column 5 and are 2 chars wide.
+  const LEFT = 5;
+  const WIDTH = LEFT + weeks.length * 2;
+  const header = Array(WIDTH).fill(' ');
+
+  // Label a month above the week that contains its first day.
+  for (let wi = 0; wi < weeks.length; wi += 1) {
+    const firstOfMonth = weeks[wi].contributionDays.find((day) => utcDate(day.date).getUTCDate() === 1);
+    if (!firstOfMonth) continue;
+    const name = MONTHS[utcDate(firstOfMonth.date).getUTCMonth()];
+    const x = LEFT + wi * 2;
+    for (let k = 0; k < name.length && x + k < WIDTH; k += 1) header[x + k] = name[k];
+  }
+
+  const lines = [''.padEnd(LEFT) + header.slice(LEFT).join('').trimEnd()];
+
+  for (let weekday = 0; weekday < 7; weekday += 1) {
+    const label = (DAY_LABELS[weekday] || '').padEnd(LEFT);
+    let row = '';
+    for (const week of weeks) {
+      const day = week.contributionDays.find((entry) => entry.weekday === weekday);
+      row += day ? glyphFor(day.contributionCount) : '  ';
+    }
+    lines.push((label + row).trimEnd());
+  }
+
+  lines.push('');
+  lines.push(
+    `${total} contributions in the last year   longest streak ${longest}d   current streak ${current}d   best day ${best}`,
+  );
+  lines.push(
+    `density  . : + * # @   ${sample ? 'sample data' : `through ${lastDate}`}`.trimEnd(),
+  );
+
+  return { text: lines.join('\n'), total, activeDays, current, longest, best };
+}
+
+function mockWeeks() {
+  const end = new Date();
+  const endIso = isoDate(end);
+  const start = addDays(end, -364 - end.getUTCDay());
+  const weeks = [];
+  let seed = 42;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  let hot = 0;
+  for (let date = start; isoDate(date) <= endIso; date = addDays(date, 1)) {
+    if (date.getUTCDay() === 0 || weeks.length === 0) weeks.push({ contributionDays: [] });
+    if (random() < 0.04) hot = 3 + Math.floor(random() * 7);
+    const active = hot > 0 || random() < 0.1;
+    if (hot > 0) hot -= 1;
+    weeks.at(-1).contributionDays.push({
+      date: isoDate(date),
+      weekday: date.getUTCDay(),
+      contributionCount: active ? 1 + Math.floor(random() * random() * 11) : 0,
+    });
   }
   return weeks;
 }
 
-export function render(weeks, meta = {}) {
-  const W = 300, H = 121, U = 3, X0 = 24, Y0 = 36, PITCH = 5, days = weeks.flatMap(w => w.contributionDays);
-  const total = days.reduce((a, d) => a + d.contributionCount, 0), max = Math.max(1, ...days.map(d => d.contributionCount));
-  const lvl = c => c === 0 ? 0 : Math.min(4, Math.ceil(c / max * 4));
-  let longest = 0, run = 0; for (const d of days) { run = d.contributionCount > 0 ? run + 1 : 0; longest = Math.max(longest, run); }
-  let cur = 0, i = days.length - 1; if (i >= 0 && days[i].contributionCount === 0) i--; for (; i >= 0 && days[i].contributionCount > 0; i--) cur++;
-  const best = days.reduce((a, d) => d.contributionCount > a.contributionCount ? d : a, days[0]);
-
-  // card + border
-  const card = new Grid(W, H);
-  card.rect(0, 0, W - 1, H - 1, P.navy); card.frame(0, 0, W - 1, H - 1, P.forest); card.frame(2, 2, W - 3, H - 3, P.navy2); card.clearCorners(2);
-  for (const [cx, cy, bx, by] of [[0, 0, 1, 1], [W - 1, 0, -1, 1], [0, H - 1, 1, -1], [W - 1, H - 1, -1, -1]]) { card.set(cx + 2 * bx, cy, P.forest); card.set(cx + bx, cy + by, P.forest); card.set(cx, cy + 2 * by, P.forest); }
-
-  // text + sprites
-  const t = new Grid(W, H);
-  t.sprite(['......ff', '....ffoo', '...ffooo', '..ffooo.', '..fooo..', '.fooo...', 'ffoo....', 'f.......'], 8, 5, { f: P.forest2, o: P.olive });
-  t.text('LAST 365 DAYS', 20, 4, 2, P.cream);
-  const tag = meta.mock ? 'SAMPLE DATA' : 'SYNC ' + (meta.sync || new Date().toISOString().slice(0, 10));
-  t.text(tag, W - 8 - textWidth(tag, 1), 6, 1, meta.mock ? P.orange : P.beige3);
-  ['M', 'W', 'F'].forEach((d, k) => t.text(d, 10, Y0 + (k * 2 + 1) * PITCH, 1, P.beige3));
-
-  // heatmap
-  const cells = new Grid(W, H); let lastM = -1, lastWi = -9;
-  weeks.forEach((w, wi) => {
-    const m = new Date(w.contributionDays[0].date + 'T00:00:00Z').getUTCMonth();
-    if (m !== lastM && wi < weeks.length - 2 && wi - lastWi >= 4) { t.text(['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][m], X0 + wi * PITCH, 29, 1, P.beige3); lastM = m; lastWi = wi; }
-    w.contributionDays.forEach(d => { const l = lvl(d.contributionCount), c = (l === 4 && d.contributionCount >= max * .85) ? PEAK : LV[l]; cells.rect(X0 + wi * PITCH, Y0 + d.weekday * PITCH, X0 + wi * PITCH + 3, Y0 + d.weekday * PITCH + 3, c); });
+async function fetchLiveWeeks() {
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            weeks {
+              contributionDays { date weekday contributionCount }
+            }
+          }
+        }
+      }
+    }
+  `;
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `bearer ${TOKEN}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'chakra-map',
+    },
+    body: JSON.stringify({ query, variables: { login: LOGIN } }),
   });
-
-  // legend
-  const lg = new Grid(W, H), ly = 76; lg.text('LOW CHAKRA', 24, ly, 1, P.beige3);
-  const lx = 24 + textWidth('LOW CHAKRA', 1) + 6; [...LV, PEAK].forEach((c, k) => lg.rect(lx + k * 6, ly, lx + k * 6 + 3, ly + 4, c));
-  lg.text('HIGH CHAKRA', lx + 6 * 6 + 2, ly, 1, P.beige3);
-
-  // stats (numbers big, labels small)
-  const st = new Grid(W, H), stats = [[total, 'THIS YEAR'], [cur, 'STREAK NOW'], [longest, 'LONGEST'], [best.contributionCount, 'BEST DAY']];
-  st.rect(8, 87, W - 9, 87, P.navy2);
-  stats.forEach(([n, l], k) => { const x = 10 + k * 74; st.text(String(n), x, 92, 3, k === 0 ? P.olive3 : P.cream); st.text(l, x, 110, 1, P.beige3); });
-
-  // runner + drifting leaves (SMIL)
-  const rects = rows => rows.map((r, y) => [...r].map((c, x) => c === '.' ? '' : `<rect x="${x}" y="${y}" width="1" height="1" fill="${SPR[c]}"/>`).join('')).join('');
-  const track = W - 8 - 14;
-  const runner = `<!-- runner -->\n<g id="runner"><animateTransform attributeName="transform" type="translate" values="${X0} 15;${track} 15" dur="20s" repeatCount="indefinite"/>`
-    + `<g><animate attributeName="visibility" values="visible;hidden" dur=".5s" calcMode="discrete" repeatCount="indefinite"/>${rects(FR[0])}</g>`
-    + `<g visibility="hidden"><animate attributeName="visibility" values="hidden;visible" dur=".5s" calcMode="discrete" repeatCount="indefinite"/>${rects(FR[1])}</g></g>\n`;
-  const r = rng(11); let leaves = '<!-- drifting leaves -->\n';
-  for (let k = 0; k < 7; k++) { const x = 30 + r() * 250, d = (10 + r() * 8).toFixed(1), dl = (-r() * 12).toFixed(1); leaves += `<g opacity=".8"><animateTransform attributeName="transform" type="translate" values="${x.toFixed(0)} 30;${(x - 24).toFixed(0)} ${H - 6}" dur="${d}s" begin="${dl}s" repeatCount="indefinite"/><path fill="${k % 2 ? P.olive : P.forest2}" d="M0 1h1v-1h1v1h1v1h-1v1h-1v-1h-1z"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="${d}s" begin="${dl}s" repeatCount="indefinite"/></path></g>\n`; }
-
-  // vine border (corners only)
-  const vn = new Grid(W, H);
-  vine(vn, W - 3, 0, 30, 'down', 31); vine(vn, W - 6, 1, 14, 'down', 32); vine(vn, 2, H - 1, 22, 'up', 33); vine(vn, 1, H - 3, 34, 'right', 34);
-  vine(vn, W - 14, 0, 9, 'down', 35); vine(vn, 40, 0, 6, 'down', 36); vine(vn, 150, H - 1, 7, 'up', 37); vine(vn, W - 2, H - 3, 40, 'left', 38); vine(vn, 2, 0, 16, 'down', 39);
-  const body = card.render('card') + t.render('labels') + cells.render('contribution-cells') + lg.render('legend') + st.render('stats') + runner + leaves + vn.render('vine-border');
-  return svgDoc(W, H, U, `Chakra log: ${total} real GitHub contributions in the last year, current streak ${cur} days, longest ${longest}`, body);
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body || body.errors) {
+    throw new Error(`GitHub GraphQL failed (${res.status}): ${JSON.stringify(body?.errors || body)}`);
+  }
+  const weeks = body.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+  if (!Array.isArray(weeks) || weeks.length === 0) {
+    throw new Error(`No contribution calendar returned for "${LOGIN}".`);
+  }
+  return weeks;
 }
 
-async function live(login, token) {
-  const q = `query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{weeks{contributionDays{date weekday contributionCount}}}}}}`;
-  const res = await fetch('https://api.github.com/graphql', { method: 'POST', headers: { Authorization: `bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'chakra-map' }, body: JSON.stringify({ query: q, variables: { l: login } }) });
-  const j = await res.json(); if (!res.ok || j.errors) throw new Error(JSON.stringify(j.errors || res.status));
-  return j.data.user.contributionsCollection.contributionCalendar.weeks;
+function updateReadme(block) {
+  const readme = readFileSync(README, 'utf8');
+  const start = readme.indexOf(START);
+  const end = readme.indexOf(END);
+  if (start === -1 || end === -1 || end < start) {
+    throw new Error(`README.md must contain ${START} before ${END}.`);
+  }
+  const next =
+    readme.slice(0, start + START.length) +
+    ['', '', '```text', block, '```', ''].join('\n') +
+    readme.slice(end);
+  if (next === readme) return false;
+  writeFileSync(README, next);
+  return true;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const login = process.env.PROFILE_LOGIN || 'Sakshamcozykun', token = process.env.GH_TOKEN, mock = process.argv.includes('--mock') || !token;
-  if (mock && process.env.CI) { console.error('CI run without a token: refusing to overwrite the map with sample data'); process.exit(1); }
-  const weeks = mock ? mockWeeks() : await live(login, token);
-  mkdirSync('assets', { recursive: true });
-  writeFileSync('assets/chakra-map.svg', render(weeks, { mock }));
-  console.log(mock ? 'wrote chakra map from SAMPLE data (no token)' : 'wrote chakra map from live GitHub data');
+export { renderMap, mockWeeks, streakStats, glyphFor };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const sample = FORCE_MOCK || !TOKEN;
+  if (sample && IN_CI) {
+    console.error('No GitHub token in CI; refusing to overwrite the real map with sample data.');
+    process.exit(1);
+  }
+  const weeks = sample ? mockWeeks() : await fetchLiveWeeks();
+  const map = renderMap(weeks, { sample });
+  const changed = updateReadme(map.text);
+  console.log(
+    `${changed ? 'updated README.md' : 'README.md is current'}: ${map.total} contributions, ` +
+      `${map.activeDays} active days, longest ${map.longest}d, current ${map.current}d` +
+      `${sample ? ' (sample data)' : ''}`,
+  );
 }
