@@ -40,17 +40,17 @@ saksham@shrike:~$ cat links.txt
 <!-- chakra:start -->
 
 ```text
-     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC
+     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC     JA
                    ..      ..            **            ::::++                      ::##          ::  ##..++::**
 Mon                                                  ++..  ::            ..      ......    ..        ..  @@++**
                                                    **  **::                    ..                  ::  ##..  ::
 Wed                                ..  ..              **..**..          ++      ....::            ##    ##****
                                        ++@@        ++  ::..                      ++  ::..        ..##    ..@@..
-Fri          ::    ..    ++                ..      ::..  ..            ::  ..      @@            ..##    ..++
+Fri          ::    ..    ++                ..      ::..  ..            ::  ..      @@            ..##    ..++++
                                        **::            ..  ..        ..                            ##  ::++::
 
-517 contributions in the last year   longest streak 10d   current streak 9d   best day 48
-density  . : + * # @   through 2026-12-31
+522 contributions in the last year   longest streak 10d   current streak 10d   best day 48
+density  . : + * # @   through 2027-01-01
 ```
 <!-- chakra:end -->
 
