@@ -1,10 +1,10 @@
 {
-  "text": "     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC     JA\n                   ..      ..            **            ::::++                      ::##          ::  ##..++::**\nMon                                                  ++..  ::            ..      ......    ..        ..  @@++**\n                                                   **  **::                    ..                  ::  ##..  ::\nWed                                ..  ..              **..**..          ++      ....::            ##    ##****\n                                       ++@@        ++  ::..                      ++  ::..        ..##    ..@@..\nFri          ::    ..    ++                ..      ::..  ..            ::  ..      @@            ..##    ..++##\n                                       **::            ..  ..        ..                            ##  ::++::\n\n536 contributions in the last year   longest streak 10d   current streak 10d   best day 48\ndensity  . : + * # @   through 2027-01-01",
-  "total": 536,
-  "activeDays": 85,
-  "current": 10,
-  "longest": 10,
+  "text": "     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC     JA\n                   ..      ..            **            ::::++                      ::##          ::  ##..++::**\nMon                                                  ++..  ::            ..      ......    ..        ..  @@++**\n                                                   **  **::                    ..                  ::  ##..  ::\nWed                                ..  ..              **..**..          ++      ....::            ##    ##****\n                                       ++@@        ++  ::..                      ++  ::..        ..##    ..@@..\nFri          ::    ..    ++                ..      ::..  ..            ::  ..      @@            ..##    ..++##\n                                       **::            ..  ..        ..                            ##  ::++::..\n\n537 contributions in the last year   longest streak 11d   current streak 11d   best day 48\ndensity  . : + * # @   through 2027-01-02",
+  "total": 537,
+  "activeDays": 86,
+  "current": 11,
+  "longest": 11,
   "best": 48,
-  "lastDate": "2027-01-01",
+  "lastDate": "2027-01-02",
   "sample": false
 }
